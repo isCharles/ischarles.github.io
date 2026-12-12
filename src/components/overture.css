@@ -1,0 +1,19 @@
+.estuary { position:relative; isolation:isolate; height:100svh; min-height:420px; margin-top:-82px; background:#ac6254; overflow:hidden; }
+.estuary .shore,.estuary canvas,.estuary::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 39%; }
+.estuary canvas { opacity:0; }
+.estuary h1 { position:absolute; inset:35% 0 auto; font:18vw/.93 var(--serif); letter-spacing:-.07em; text-align:center; color:#fff4db; }
+.estuary::after { content:''; pointer-events:none; background:linear-gradient(#2b131825,transparent 20%,transparent 70%,#120e1c66); }
+.estuary .south { position:absolute; z-index:1; bottom:4%; left:50%; transform:translateX(-50%); padding:14px; color:white; }
+.edition.folio .folio-nav { color:#25191a; border:0; }
+.edition.folio .folio-nav .folio-dot { background:currentColor; }
+.edition.folio .folio-brand-period,.edition.folio .folio-menu a:hover { color:#fff4db; }
+.edition.folio .folio-menu.is-open a:hover { color:var(--rust); }
+@media(max-aspect-ratio: 19/20) {
+  .estuary h1 { top:30%; font-size:31vw; }
+  .estuary h1 i { display:block; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .estuary canvas { transition:opacity .35s; }
+}
+
+.estuary .water { top:auto; bottom:0; }

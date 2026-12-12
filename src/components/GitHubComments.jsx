@@ -39,7 +39,9 @@ export function GitHubComments({
       script.setAttribute(k, String(v));
     });
 
-    el.appendChild(script);
+    // Let React finish mounting before starting the third-party script.
+    const frame = requestAnimationFrame(() => el.appendChild(script));
+    return () => cancelAnimationFrame(frame);
   }, [config]);
 
   return <div ref={containerRef} />;

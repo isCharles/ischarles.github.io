@@ -29,17 +29,17 @@ export function BlogPage({ blog, commentsRepo }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#ff00ff] selection:text-white">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-[#b43e20] selection:text-white">
       <nav className="fixed top-0 w-full z-40 p-6 flex justify-between items-center bg-black/30 backdrop-blur border-b border-[#111]">
         <a
           href="#thoughts"
-          className="font-black text-xl tracking-tighter flex items-center gap-2 hover:text-[#ccff00] transition-colors"
+          className="font-black text-xl tracking-tighter flex items-center gap-2 hover:text-[#f3bd85] transition-colors"
         >
-          <span className="text-[#ccff00]">&lt;</span> BACK
+          <span className="text-[#f3bd85]">&lt;</span> BACK
         </a>
         <a
           href="#contact"
-          className="font-mono text-xs text-gray-400 hover:text-[#00ffff] transition-colors"
+          className="font-mono text-xs text-gray-400 hover:text-[#e99a63] transition-colors"
         >
           CONTACT →
         </a>
@@ -47,7 +47,7 @@ export function BlogPage({ blog, commentsRepo }) {
 
       <main className="max-w-3xl mx-auto px-6 pt-28 pb-24">
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <span className="bg-[#222] text-[#ccff00] text-xs px-2 py-1 font-mono font-bold">
+          <span className="bg-[#222] text-[#f3bd85] text-xs px-2 py-1 font-mono font-bold">
             {blog.category}
           </span>
           <span className="text-gray-500 text-sm font-mono">{blog.date}</span>
@@ -62,7 +62,7 @@ export function BlogPage({ blog, commentsRepo }) {
           {blog.title}
         </h1>
 
-        <div className="border-l-2 border-[#ff00ff] pl-4 mb-10">
+        <div className="border-l-2 border-[#b43e20] pl-4 mb-10">
           <p className="font-mono text-gray-400 leading-relaxed">{blog.preview}</p>
         </div>
 
@@ -77,7 +77,7 @@ export function BlogPage({ blog, commentsRepo }) {
           </div>
           <a
             href="#contact"
-            className="bg-[#ccff00] text-black font-bold px-6 py-3 hover:bg-[#ff00ff] hover:text-white transition-colors inline-flex items-center justify-center"
+            className="bg-[#f3bd85] text-black font-bold px-6 py-3 hover:bg-[#b43e20] hover:text-white transition-colors inline-flex items-center justify-center"
           >
             GO TO CONTACT
           </a>

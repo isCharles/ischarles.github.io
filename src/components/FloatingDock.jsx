@@ -30,7 +30,7 @@ export function FloatingDock({
         <div className="mb-4 w-[260px] border-2 border-[#222] bg-[#0a0a0a] p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="font-black tracking-tight">
-              QUICK<span className="text-[#ff00ff]">.ACTIONS</span>
+              QUICK<span className="text-[#b43e20]">.ACTIONS</span>
             </div>
             <button
               type="button"
@@ -46,7 +46,7 @@ export function FloatingDock({
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#ccff00] hover:text-[#ccff00] transition-colors text-left"
+              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#f3bd85] hover:text-[#f3bd85] transition-colors text-left"
               onClick={() => {
                 setOpen(false);
                 onGoWork?.();
@@ -58,7 +58,7 @@ export function FloatingDock({
             </button>
             <button
               type="button"
-              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#ccff00] hover:text-[#ccff00] transition-colors text-left"
+              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#f3bd85] hover:text-[#f3bd85] transition-colors text-left"
               onClick={() => {
                 setOpen(false);
                 onGoThoughts?.();
@@ -70,7 +70,7 @@ export function FloatingDock({
             </button>
             <button
               type="button"
-              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#ccff00] hover:text-[#ccff00] transition-colors text-left"
+              className="border border-[#222] bg-black/20 px-3 py-2 text-xs font-mono hover:border-[#f3bd85] hover:text-[#f3bd85] transition-colors text-left"
               onClick={() => {
                 setOpen(false);
                 onGoContact?.();
@@ -95,7 +95,7 @@ export function FloatingDock({
           {showTop ? (
             <button
               type="button"
-              className="mt-3 w-full flex items-center justify-center gap-2 bg-[#ccff00] text-black font-bold px-3 py-2 hover:bg-[#ff00ff] hover:text-white transition-colors"
+              className="mt-3 w-full flex items-center justify-center gap-2 bg-[#f3bd85] text-black font-bold px-3 py-2 hover:bg-[#b43e20] hover:text-white transition-colors"
               onClick={() => {
                 setOpen(false);
                 onScrollTop?.();

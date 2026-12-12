@@ -45,7 +45,7 @@
   }
 
   .markdown :where(blockquote) {
-    @apply my-6 border-l-2 border-[#ff00ff] pl-4 text-gray-300;
+    @apply my-6 border-l-2 border-[#b43e20] pl-4 text-gray-300;
   }
 
   .markdown :where(hr) {
@@ -53,11 +53,11 @@
   }
 
   .markdown :where(a) {
-    @apply underline decoration-[#00ffff]/60 underline-offset-4 text-[#00ffff] hover:text-[#ccff00] transition-colors;
+    @apply underline decoration-[#e99a63]/60 underline-offset-4 text-[#e99a63] hover:text-[#f3bd85] transition-colors;
   }
 
   .markdown :where(code) {
-    @apply text-[#ccff00];
+    @apply text-[#f3bd85];
   }
 
   .markdown :where(pre) {

@@ -1,13 +1,13 @@
 import React, { useEffect, useRef } from "react";
 
-const BACKGROUND = "#050505";
-const FOREGROUND = "#C6FF00";
+const BACKGROUND = "#191512";
+const FOREGROUND = "#f3bd85";
 
 function seededOffset(index) {
   return Math.sin(index * 12.9898) * 0.62 + Math.sin(index * 78.233) * 0.38;
 }
 
-export function DistortedWordmark({ text = "YANG", background = BACKGROUND, foreground = FOREGROUND }) {
+export function DistortedWordmark({ text = "YANG", background = BACKGROUND, foreground = FOREGROUND, gather = false }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -28,6 +28,8 @@ export function DistortedWordmark({ text = "YANG", background = BACKGROUND, fore
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let gathered = !gather;
+    let dots = [], start;
 
     const drawSource = () => {
       source.width = canvas.width;
@@ -41,6 +43,18 @@ export function DistortedWordmark({ text = "YANG", background = BACKGROUND, fore
       sourceCtx.font = `800 ${Math.round(height * 1.1)}px Syne, Inter, sans-serif`;
       sourceCtx.letterSpacing = "-0.07em";
       sourceCtx.fillText(text, width / 2, height * 0.55, width * 0.99);
+      if (!gathered && source.width && source.height) {
+        const pixels = sourceCtx.getImageData(0,0,source.width,source.height).data;
+        dots = [];
+        const step = Math.max(3, Math.round(width * dpr / 240));
+        for (let y = 0; y < source.height; y += step) {
+          for (let x = 0; x < source.width; x += step) {
+            if (pixels[(y * source.width + x)*4] > 125) {
+              dots.push([x/dpr,y/dpr,seededOffset(x+y*31),seededOffset(x*29-y)]);
+            }
+          }
+        }
+      }
     };
 
     const draw = () => {
@@ -49,6 +63,22 @@ export function DistortedWordmark({ text = "YANG", background = BACKGROUND, fore
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = background;
       ctx.fillRect(0, 0, width, height);
+      if (!gathered && !reducedMotion.matches && dots.length) {
+        start ??= performance.now();
+        const t = Math.min(1, (performance.now() - start) / 1300);
+        ctx.fillStyle = foreground;
+        ctx.globalAlpha = Math.min(1, t*5);
+        for (const [x,y,a,b] of dots) {
+          const drift = (1-t)**2;
+          ctx.fillRect(x + drift*a*width*.28, y + drift*b*height, 2, 2);
+        }
+        ctx.globalAlpha = Math.max(0, (t-.64)/.36);
+        ctx.drawImage(source, 0, 0, width, height);
+        ctx.globalAlpha = 1;
+        gathered = t >= 1;
+        frameId = requestAnimationFrame(draw);
+        return;
+      }
 
       if (shouldReset && tiles.every(tile => Math.abs(tile.x) < 0.08 && Math.abs(tile.y) < 0.08)) {
         tiles.forEach(tile => { tile.x = 0; tile.y = 0; });
@@ -196,7 +226,7 @@ export function DistortedWordmark({ text = "YANG", background = BACKGROUND, fore
       document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotion.removeEventListener('change', onMotionChange);
     };
-  }, [text, background, foreground]);
+  }, [text, background, foreground, gather]);
 
   return (
     <canvas

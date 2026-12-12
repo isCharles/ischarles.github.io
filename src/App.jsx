@@ -1,17 +1,16 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { blogs } from './data/blogs.js';
+import React, { useEffect, useState } from 'react';
 import { HomePage } from './pages/HomePage.jsx';
 import { siteConfig } from './siteConfig.js';
 import './portfolio.css';
-
-const BlogPage = lazy(() => import('./pages/BlogPage.jsx').then(module => ({ default: module.BlogPage })));
-
+import './journal.css';
+import './edition.css';
+const version = new URLSearchParams(location.search).get('v');
+const journal = version !== '2';
+const options = new URLSearchParams(location.search);
+const still = options.has('still');
 function parseRoute() {
-  const hash = window.location.hash;
-  if (hash.startsWith('#/blog/')) {
-    return { name: 'blog', key: decodeURIComponent(hash.slice(7)).trim() };
-  }
-  return { name: 'home', section: hash.slice(1) };
+  const section = location.hash.slice(1);
+  return section === 'thoughts' || section.startsWith('/blog/') ? 'about' : section;
 }
 
 export default function App() {
@@ -24,27 +23,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (route.name !== 'home') {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      return;
-    }
     document.title = siteConfig.meta.title;
     const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(route.section);
+      const target = document.getElementById(route);
       if (target) target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     });
     return () => cancelAnimationFrame(frame);
-  }, [route.name, route.section, route.key]);
+  }, [route]);
 
-  if (route.name === 'blog') {
-    const key = route.key.toLowerCase();
-    const blog = blogs.find(item => String(item.id) === key || item.slug.toLowerCase() === key);
-    return (
-      <Suspense fallback={<div role="status" className="folio-loading">Opening this note…</div>}>
-        <BlogPage blog={blog} commentsRepo="isCharles/ischarles.github.io" />
-      </Suspense>
-    );
-  }
-
-  return <HomePage />;
+  return <div className={still ? "still" : undefined}>
+    <HomePage journal={journal} edition={journal && version !== '3'} />
+  </div>;
 }
