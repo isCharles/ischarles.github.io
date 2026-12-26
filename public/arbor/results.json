@@ -1,0 +1,169 @@
+[
+  {
+    "instance": "psf__requests-1142",
+    "base_commit": "22623bd8c265b78b161542663ee980738441c307",
+    "scores": {
+      "base": {
+        "total": 6,
+        "failed": [
+          "test_requests.py::RequestsTestCase::test_no_content_length"
+        ]
+      },
+      "gold": {
+        "total": 6,
+        "failed": []
+      },
+      "arbor": {
+        "total": 6,
+        "failed": []
+      },
+      "codex": {
+        "total": 6,
+        "failed": [
+          "test_requests.py::RequestsTestCase::test_no_content_length"
+        ]
+      }
+    },
+    "runs": {
+      "arbor": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "seconds": 176.356,
+        "usage": {
+          "totalTokens": 295777,
+          "inputTokens": 293391,
+          "cachedInputTokens": 275618,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 2386,
+          "reasoningOutputTokens": 157
+        },
+        "prompt_sha256": "cfead7c40302e643f5005effa4024bc074e3a22feaeee636def6c8fa0c5aedcb",
+        "patch_sha256": "763408fd6ab47b10c1740a85d21befbde5ca4c6bffae130733ba0d6cd78c4656"
+      },
+      "codex": {
+        "seconds": 111.89,
+        "usage": {
+          "input_tokens": 159576,
+          "cached_input_tokens": 147724,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1054,
+          "reasoning_output_tokens": 143
+        },
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "prompt_sha256": "cfead7c40302e643f5005effa4024bc074e3a22feaeee636def6c8fa0c5aedcb",
+        "patch_sha256": "5af3f2d717c20b282040731991c4b8a97cda2255fd273795c40aa98ed98cf873"
+      }
+    }
+  },
+  {
+    "instance": "psf__requests-1724",
+    "base_commit": "1ba83c47ce7b177efe90d5f51f7760680f72eda0",
+    "scores": {
+      "base": {
+        "total": 85,
+        "failed": [
+          "test_requests.py::RequestsTestCase::test_unicode_method_name"
+        ]
+      },
+      "gold": {
+        "total": 85,
+        "failed": []
+      },
+      "arbor": {
+        "total": 85,
+        "failed": []
+      },
+      "codex": {
+        "total": 85,
+        "failed": []
+      }
+    },
+    "runs": {
+      "arbor": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "seconds": 56.347,
+        "usage": {
+          "totalTokens": 148459,
+          "inputTokens": 147239,
+          "cachedInputTokens": 133917,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1220,
+          "reasoningOutputTokens": 0
+        },
+        "prompt_sha256": "65e0c4c4a3f2c04308ebfec834f4c2617aacf6d762c3553e547da4439aea604c",
+        "patch_sha256": "63b438b41c949e25861b12527e77ce6bac28eee33a416c96d7264b746cc29180"
+      },
+      "codex": {
+        "seconds": 128.363,
+        "usage": {
+          "input_tokens": 164724,
+          "cached_input_tokens": 153138,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 919,
+          "reasoning_output_tokens": 0
+        },
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "prompt_sha256": "65e0c4c4a3f2c04308ebfec834f4c2617aacf6d762c3553e547da4439aea604c",
+        "patch_sha256": "63b438b41c949e25861b12527e77ce6bac28eee33a416c96d7264b746cc29180"
+      }
+    }
+  },
+  {
+    "instance": "psf__requests-1766",
+    "base_commit": "847735553aeda6e6633f2b32e14ba14ba86887a4",
+    "scores": {
+      "base": {
+        "total": 85,
+        "failed": [
+          "test_requests.py::RequestsTestCase::test_DIGESTAUTH_QUOTES_QOP_VALUE"
+        ]
+      },
+      "gold": {
+        "total": 85,
+        "failed": []
+      },
+      "arbor": {
+        "total": 85,
+        "failed": []
+      },
+      "codex": {
+        "total": 85,
+        "failed": []
+      }
+    },
+    "runs": {
+      "arbor": {
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "seconds": 56.135,
+        "usage": {
+          "totalTokens": 241453,
+          "inputTokens": 240525,
+          "cachedInputTokens": 213213,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 928,
+          "reasoningOutputTokens": 0
+        },
+        "prompt_sha256": "acda7b8439c73b5873313d6778752968d417bf7fa42a7bef0e603d9cde471fba",
+        "patch_sha256": "40e0a038e85306243eb4f3f26a5fcea232c2ad640b0b4a2128daa0f2aaff25ba"
+      },
+      "codex": {
+        "seconds": 54.105,
+        "usage": {
+          "input_tokens": 158236,
+          "cached_input_tokens": 141050,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 668,
+          "reasoning_output_tokens": 0
+        },
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "prompt_sha256": "acda7b8439c73b5873313d6778752968d417bf7fa42a7bef0e603d9cde471fba",
+        "patch_sha256": "40e0a038e85306243eb4f3f26a5fcea232c2ad640b0b4a2128daa0f2aaff25ba"
+      }
+    }
+  }
+]

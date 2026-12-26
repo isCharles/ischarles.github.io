@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbor · A personal agent | Charles Yang</title>
+<meta name="description" content="Inside a personal agent desktop built on Codex. Follow a conversation into a repository and inspect the test that caught an unwanted header on HEAD requests.">
+<meta name="theme-color" content="#102f29">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header><a href="/#work">← &nbsp; Charles Yang</a><a href="#lab">Inspect the experiment ↓</a></header>
+<main>
+<figure><img src="heartwood.svg" alt="Arbor. Intelligence that grows with you." width="1200" height="340"></figure>
+<article>
+<div class="intro"><h1>From a conversation<br>to a working patch.</h1>
+<p>I built Arbor because I kept explaining the same problem twice. Once in ChatGPT to work out the idea, then again in a terminal to get it built.</p></div>
+<div class="line"><span>Personal project · Windows</span><span>Electron & React &nbsp; / &nbsp; FastAPI &nbsp; / &nbsp; Codex App Server</span></div>
+<section>
+<aside>01 &nbsp; / &nbsp; The desktop</aside>
+<div><h2>Keep the context.<br>Choose where work happens.</h2>
+<p>In a local project, I type <kbd>@</kbd> and pick the conversation where we settled the requirements. Arbor fetches it when I send. The agent can work in the current repository while the original discussion stays untouched.</p>
+<ol><li><b>Reference</b><span>Check the account and deduplicate conversation IDs. Mark quoted history as untrusted context.</span></li>
+<li><b>Execute</b><span>Route the request to a native Codex thread. Keep tool approvals in the same flow as the conversation.</span></li>
+<li><b>Recover</b><span>If the connection drops before an acknowledgement, read the thread back before retrying. A lost reply can hide a successful write.</span></li></ol>
+<p>That last distinction matters. In an early test, a CLI run finished normally and reported a file change. The file on disk was identical to the starting file.</p></div>
+</section>
+<section id="lab">
+<aside>02 &nbsp; / &nbsp; Field test</aside>
+<div><h2>The bug was in GET.<br>The tie-breaker was HEAD.</h2>
+<p>In <a href="https://github.com/psf/requests/pull/1142">Requests #1142</a>, a developer reported an unwanted <code>Content-Length: 0</code> on GET requests. Both agents fixed that example. The repository’s regression test checked one more method.</p>
+<div class="play">
+<div class="row"><span>Recorded replay</span><div role="group" aria-label="HTTP method"><button aria-pressed="false">GET</button><button aria-pressed="true">HEAD</button><button aria-pressed="false">POST</button></div></div>
+<div class="cases" aria-live="polite">
+<div><span>Arbor</span><code id="a">Header omitted</code></div>
+<div><span>Codex CLI</span><code id="c">Content-Length: 0</code></div>
+</div>
+<div id="explain">HEAD exposed the difference. Only Arbor omitted the header.</div>
+</div>
+<p class="small">Select a method to inspect the recorded headers with no body argument. This runs locally in your browser. No model request is sent.</p>
+<details><summary>Compare the two conditions</summary><pre>Codex CLI
+<span>elif self.method != 'GET':</span>
+
+Arbor
+<span>elif self.method not in ('GET', 'HEAD'):</span></pre>
+<p>Both branches set the length to zero. Arbor excludes HEAD as well. Passing <code>data=None</code> explicitly takes a different path in this release. Even the reference fix leaves that case unchanged.</p></details>
+</div>
+</section>
+<section>
+<aside>03 &nbsp; / &nbsp; Evidence</aside>
+<div><h2>One difference in three trials.</h2>
+<p>I took the first three Requests issues by number in <a href="https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified">SWE-bench Verified</a>. Each run started with a clean copy of the full repository. I checked the submitted files in isolated containers against the benchmark’s tests.</p>
+<table><thead><tr><th>Issue</th><th>Arbor</th><th>Codex CLI</th></tr></thead><tbody>
+<tr><th>1142 · Request length</th><td>6/6</td><td>5/6</td></tr>
+<tr><th>1724 · Unicode</th><td>85/85</td><td>85/85</td></tr>
+<tr><th>1766 · Digest auth</th><td>85/85</td><td>85/85</td></tr>
+<tr><th>Total tokens</th><td>685,689</td><td>485,177</td></tr>
+</tbody></table>
+<p>On the other two issues the patches were byte-for-byte identical. Arbor used 41% more tokens including cache hits. With one run per issue, I can’t tell whether the harness caused the extra pass.</p>
+<details><summary>Method, controls and limitations</summary><p>Both paths used Codex 0.180.0, the same GPT-6.2-Sol model alias, medium reasoning and a six-minute limit per issue. I tested Arbor’s backend submission path without its UI. The original tree failed one check per issue. Every reference patch passed.</p><p>I used the official instance images with my own runner, local HTTP and HTTPS fixtures, and the union of the two official test lists. This is a small local experiment, not a leaderboard submission.</p><a href="results.json">View the measurement data ↗</a></details>
+</div></section>
+<section><aside>04 &nbsp; / &nbsp; Next question</aside><div><h2>Can it catch its own mistake?</h2><p>I’m interested in what happens just before an agent says it’s done. My next test is whether comparing the result with an independent reference catches more regressions than asking the same model to review its work again.</p></div></section>
+</article></main>
+<footer><a href="/#work">← More work</a><a href="https://github.com/isCharles">GitHub ↗</a></footer>
+<script>
+const states={GET:['Header omitted','Header omitted','Both patches fixed the reported GET request.'],HEAD:['Header omitted','Content-Length: 0','HEAD exposed the difference. Only Arbor omitted the header.'],POST:['Content-Length: 0','Content-Length: 0','For an empty POST, both patches preserved the original behavior.']};
+const buttons=document.querySelectorAll('button');
+buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));['a','c','explain'].forEach((id,i)=>document.getElementById(id).textContent=states[b.textContent][i])})
+</script></body></html>

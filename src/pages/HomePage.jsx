@@ -89,6 +89,18 @@ export function HomePage({ journal, edition }) {
 
         <section className="folio-work folio-wrap" id="work" aria-labelledby="work-title">
           {journal ? <h2 id="work-title" className="sr-only">Work</h2> : <div className="folio-section-heading"><div className="folio-section-label"><span>02</span> Selected work</div><h2 id="work-title">Things taking shape.</h2></div>}
+          <article className="folio-arbor" style={{ marginBottom: 'clamp(64px, 9vw, 144px)' }}>
+            <div className="folio-project-top">
+              <div><h3>Agent lab</h3></div>
+              <div className="folio-project-summary">
+                <p>I built Arbor to pick up a ChatGPT conversation and put Codex to work in a local repository. I tested it against the CLI. One HTTP header made all the difference.</p>
+                <div className="folio-project-links"><a className="folio-link" href="/arbor/">Replay the experiment <ArrowUpRight size={16} /></a></div>
+              </div>
+            </div>
+            <a href="/arbor/" style={{ display: 'block', marginTop: 30 }}>
+              <img src="/arbor/heartwood.svg" width="1200" height="340" style={{ display: 'block', width: '100%', height: 'auto' }} alt="Arbor · Read the engineering notes" />
+            </a>
+          </article>
           <article className="folio-ardor">
             {edition && <div className="thought"><em>Where did I leave off?</em><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M8 14Q183 -4 268 16 C330 59 12 12 37 84m-13-14 13 14 13-19" /></svg></div>}
             <div className="folio-project-top">
